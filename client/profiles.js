@@ -10,8 +10,8 @@ export const CHANNEL_NAME = "HaryAI";
 export const BASE_URL = "https://api.haryai.com";
 export const MODELS_URL = "https://haryai.com/models.json";
 
-/** The live list, or the one shipped with this version when it can't be read. */
-export async function loadModels() {
+/** The public list, or the one shipped with this version when it can't be read. */
+async function loadCatalog() {
   try {
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 8000);
@@ -24,6 +24,44 @@ export async function loadModels() {
     // fall through
   }
   return SNAPSHOT;
+}
+
+/**
+ * The models this key may use. A key's group decides its names (a partner
+ * group sends the Volcengine doubao- names where the public list has
+ * dreamina-), so the public list is narrowed to the key's /v1/models, each
+ * doubao- name taking its dreamina- entry. A re-sync with the saved key
+ * (which the plugin can't read) narrows to the names the channel already
+ * has; with neither, or when /v1/models can't be reached, the public list.
+ */
+export async function loadModels(apiKey, savedIds) {
+  const catalog = await loadCatalog();
+  let ids = savedIds;
+  if (apiKey) {
+    let res;
+    try {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 8000);
+      res = await fetch(`${BASE_URL}/v1/models`, { headers: { Authorization: `Bearer ${apiKey}` }, signal: controller.signal });
+      clearTimeout(timer);
+    } catch {
+      res = undefined;
+    }
+    if (res?.status === 401) throw new Error("API Key 无效，请到 HaryAI 账户页复制");
+    if (res?.ok) ids = ((await res.json().catch(() => ({})))?.data || []).map((m) => m?.id);
+  }
+  if (!Array.isArray(ids)) return catalog;
+  const order = new Map(catalog.map((m, i) => [m.id, i]));
+  const mine = ids
+    .filter((id) => typeof id === "string")
+    .map((id) => {
+      const publicId = order.has(id) ? id : id.replace(/^doubao-/, "dreamina-");
+      return order.has(publicId) ? { ...catalog[order.get(publicId)], id, rank: order.get(publicId) } : null;
+    })
+    .filter(Boolean)
+    .sort((a, b) => a.rank - b.rank)
+    .map(({ rank, ...m }) => m);
+  return mine.length ? mine : catalog;
 }
 
 // Seedance's reference limits per request (Volcengine Ark, "创建视频生成任务"):

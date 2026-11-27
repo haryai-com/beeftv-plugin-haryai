@@ -33,7 +33,7 @@ export function activate(host) {
       setBusy(true);
       setError("");
       try {
-        const models = await loadModels();
+        const models = await loadModels(key, existing?.models);
         const channel = buildChannel({ apiKey: key, models, existing });
         if (!key) {
           // Re-sync with the key already saved.

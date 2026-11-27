@@ -8,7 +8,7 @@
 | 图片 | Seedream 5.5、Nano Banana 2.1、Nano Banana 2 | Seedream 8 折，Nano Banana 5 折 |
 | 对话 | DeepSeek V4.1 Flash、DeepSeek V4 Pro（可当创作助手的模型） | 官方价 45 折 |
 
-模型清单在同步时从 https://haryai.com/models.json 读取，HaryAI 上新模型后点一次「保存并同步模型」就有。
+同步时按你的 API Key 读取它能用的模型（https://api.haryai.com/v1/models），名字和价格以你的分组为准。HaryAI 上新模型后，重新填一次 API Key 再点「保存并同步模型」就有。
 
 ## 安装
 
