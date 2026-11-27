@@ -10,9 +10,6 @@
   "repository": { "type": "git", "url": "https://github.com/haryai-com/beeftv-plugin-haryai.git" },
   "author": { "name": "HaryAI", "email": "support@haryai.com" },
   "license": "Apache-2.0",
-  "scripts": {
-    "snapshot": "node scripts/snapshot.mjs"
-  },
   "beeftv": {
     "name": "HaryAI",
     "client": "./client/index.js",
