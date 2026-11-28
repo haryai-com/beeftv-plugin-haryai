@@ -27,10 +27,13 @@ async function loadCatalog() {
 }
 
 /**
- * The models this key may use: the public list narrowed to the key's
- * /v1/models. A re-sync with the saved key (which the plugin can't read)
- * narrows to the names the channel already has; with neither, or when
- * /v1/models can't be reached, the public list.
+ * The models this key may use. HaryAI's /v1/models gives each model the key
+ * may use with its details and the key's own prices (the same fields as the
+ * public list), so those are used as they come. Without them (an older
+ * gateway) the public list is narrowed to the key's names. A re-sync with the
+ * saved key (which the plugin can't read) narrows to the names the channel
+ * already has; with neither, or when /v1/models can't be reached, the public
+ * list.
  */
 export async function loadModels(apiKey, savedIds) {
   const catalog = await loadCatalog();
@@ -46,7 +49,14 @@ export async function loadModels(apiKey, savedIds) {
       res = undefined;
     }
     if (res?.status === 401) throw new Error("API Key 无效，请到 HaryAI 账户页复制");
-    if (res?.ok) ids = ((await res.json().catch(() => ({})))?.data || []).map((m) => m?.id);
+    if (res?.ok) {
+      const data = (await res.json().catch(() => ({})))?.data || [];
+      const cards = data.filter((m) => m && typeof m.id === "string" && typeof m.kind === "string");
+      // The gateway lists in no set order: chat, images, then video, by name.
+      const rank = { chat: 0, image: 1, video: 2 };
+      if (cards.length) return cards.sort((a, b) => (rank[a.kind] ?? 3) - (rank[b.kind] ?? 3) || a.name.localeCompare(b.name));
+      ids = data.map((m) => m?.id);
+    }
   }
   if (!Array.isArray(ids)) return catalog;
   const order = new Map(catalog.map((m, i) => [m.id, i]));
@@ -62,20 +72,21 @@ export async function loadModels(apiKey, savedIds) {
 // Seedance's reference limits per request (Volcengine Ark, "创建视频生成任务"):
 // 2.5 takes 30 images, 10 videos and 10 audio clips; Flash 10 / 5 / 5. Clips
 // run 2 to 30 s each, videos 30 s together.
-function seedanceReferences(id) {
-  const flash = id.includes("flash");
+function seedanceReferences(m) {
+  const flash = m.id.includes("flash");
+  const max = m.references;
   return {
     promptMaxChars: 4000,
     minImages: 0,
-    maxImages: flash ? 10 : 30,
+    maxImages: max?.image ?? (flash ? 10 : 30),
     maxImageBytes: 30 * 1024 * 1024,
-    maxVideos: flash ? 5 : 10,
+    maxVideos: max?.video ?? (flash ? 5 : 10),
     maxVideoBytes: 200 * 1024 * 1024,
     minVideoDurationSeconds: 2,
     maxVideoDurationSeconds: 30,
     maxVideoTotalDurationSeconds: 30,
     minVideoHeight: 480,
-    maxAudios: flash ? 5 : 10,
+    maxAudios: max?.audio ?? (flash ? 5 : 10),
     maxAudioBytes: 15 * 1024 * 1024,
     minAudioDurationSeconds: 2,
     maxAudioDurationSeconds: 30,
@@ -120,7 +131,7 @@ export function profileOf(m) {
       capabilityConfig: {
         version: 1,
         video: {
-          references: seedanceReferences(m.id),
+          references: seedanceReferences(m),
           duration: { selection: "range", min: m.seconds?.min ?? 4, max: m.seconds?.max ?? 15, step: 1, default: 5 },
           ratios: ["16:9", "9:16", "4:3", "3:4", "1:1", "21:9", "adaptive"],
           defaultRatio: "16:9",
@@ -128,7 +139,9 @@ export function profileOf(m) {
           defaultResolution: resolutions.includes("720p") ? "720p" : resolutions[0],
           generateAudio: { supported: true, default: true },
           watermark: { supported: true, default: false },
-          operations: ["text_to_video", "image_to_video", "reference_to_video"],
+          // Draft mode: a 480p draft, then its 1080p final (Seedance 2.5 only).
+          draft: { supported: m.draft === true, default: false },
+          operations: ["text_to_video", "image_to_video", "reference_to_video", ...(m.draft === true ? ["draft_to_final"] : [])],
           defaultOperation: "text_to_video",
           operationReferences: {
             text_to_video: { maxImages: 0, maxVideos: 0, maxAudios: 0 },

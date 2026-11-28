@@ -54,7 +54,13 @@ export const SNAPSHOT = [
     "seconds": {
       "min": 4,
       "max": 30
-    }
+    },
+    "references": {
+      "image": 30,
+      "video": 10,
+      "audio": 10
+    },
+    "draft": true
   },
   {
     "id": "dreamina-seedance-2-5-260628",
@@ -68,7 +74,13 @@ export const SNAPSHOT = [
     "seconds": {
       "min": 4,
       "max": 30
-    }
+    },
+    "references": {
+      "image": 30,
+      "video": 10,
+      "audio": 10
+    },
+    "draft": true
   },
   {
     "id": "doubao-seedance-2-5-flash-261115",
@@ -81,7 +93,13 @@ export const SNAPSHOT = [
     "seconds": {
       "min": 4,
       "max": 30
-    }
+    },
+    "references": {
+      "image": 10,
+      "video": 5,
+      "audio": 5
+    },
+    "draft": false
   },
   {
     "id": "dreamina-seedance-2-5-flash-261115",
@@ -94,6 +112,12 @@ export const SNAPSHOT = [
     "seconds": {
       "min": 4,
       "max": 30
-    }
+    },
+    "references": {
+      "image": 10,
+      "video": 5,
+      "audio": 5
+    },
+    "draft": false
   }
 ];
