@@ -1,4 +1,4 @@
-// Generated from HaryAI's model catalog (what https://haryai.com/models.json serves) on 2026-11-27.
+// Generated from HaryAI's model catalog (what https://haryai.com/models.json serves) on 2026-11-28.
 export const SNAPSHOT = [
   {
     "id": "deepseek-flash",
@@ -43,10 +43,23 @@ export const SNAPSHOT = [
     ]
   },
   {
+    "id": "doubao-seedance-2-5-260628",
+    "kind": "video",
+    "name": "Seedance 2.5",
+    "resolutions": [
+      "480p",
+      "720p",
+      "1080p"
+    ],
+    "seconds": {
+      "min": 4,
+      "max": 30
+    }
+  },
+  {
     "id": "dreamina-seedance-2-5-260628",
     "kind": "video",
-    "name": "Seedance 2.5",
-    "note": null,
+    "name": "Seedance 2.5 Unlock",
     "resolutions": [
       "480p",
       "720p",
@@ -58,25 +71,9 @@ export const SNAPSHOT = [
     }
   },
   {
-    "id": "dreamina-seedance-2-5-260628-unlock",
-    "kind": "video",
-    "name": "Seedance 2.5",
-    "note": "The same model with fewer content limits (for example real people's faces), at a smaller discount.",
-    "resolutions": [
-      "480p",
-      "720p",
-      "1080p"
-    ],
-    "seconds": {
-      "min": 4,
-      "max": 30
-    }
-  },
-  {
-    "id": "dreamina-seedance-2-5-flash-261115",
+    "id": "doubao-seedance-2-5-flash-261115",
     "kind": "video",
     "name": "Seedance 2.5 Flash",
-    "note": null,
     "resolutions": [
       "480p",
       "720p"
@@ -87,10 +84,9 @@ export const SNAPSHOT = [
     }
   },
   {
-    "id": "dreamina-seedance-2-5-flash-261115-unlock",
+    "id": "dreamina-seedance-2-5-flash-261115",
     "kind": "video",
-    "name": "Seedance 2.5 Flash",
-    "note": "The same model with fewer content limits (for example real people's faces), at a smaller discount.",
+    "name": "Seedance 2.5 Flash Unlock",
     "resolutions": [
       "480p",
       "720p"

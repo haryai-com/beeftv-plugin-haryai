@@ -27,12 +27,10 @@ async function loadCatalog() {
 }
 
 /**
- * The models this key may use. A key's group decides its names (a partner
- * group sends the Volcengine doubao- names where the public list has
- * dreamina-), so the public list is narrowed to the key's /v1/models, each
- * doubao- name taking its dreamina- entry. A re-sync with the saved key
- * (which the plugin can't read) narrows to the names the channel already
- * has; with neither, or when /v1/models can't be reached, the public list.
+ * The models this key may use: the public list narrowed to the key's
+ * /v1/models. A re-sync with the saved key (which the plugin can't read)
+ * narrows to the names the channel already has; with neither, or when
+ * /v1/models can't be reached, the public list.
  */
 export async function loadModels(apiKey, savedIds) {
   const catalog = await loadCatalog();
@@ -54,10 +52,7 @@ export async function loadModels(apiKey, savedIds) {
   const order = new Map(catalog.map((m, i) => [m.id, i]));
   const mine = ids
     .filter((id) => typeof id === "string")
-    .map((id) => {
-      const publicId = order.has(id) ? id : id.replace(/^doubao-/, "dreamina-");
-      return order.has(publicId) ? { ...catalog[order.get(publicId)], id, rank: order.get(publicId) } : null;
-    })
+    .map((id) => (order.has(id) ? { ...catalog[order.get(id)], rank: order.get(id) } : null))
     .filter(Boolean)
     .sort((a, b) => a.rank - b.rank)
     .map(({ rank, ...m }) => m);
@@ -118,7 +113,7 @@ export function profileOf(m) {
     const resolutions = m.resolutions?.length ? m.resolutions : ["480p", "720p"];
     return {
       model: m.id,
-      displayName: m.id.endsWith("-unlock") ? `${m.name} Unlock` : m.name,
+      displayName: m.name,
       capability: "video",
       protocol: "volcengine-ark-video",
       authType: "bearer",
