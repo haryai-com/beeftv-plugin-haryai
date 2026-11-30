@@ -116,9 +116,16 @@ export function profileOf(m) {
     };
   }
   if (m.kind === "image") {
-    // No capability config: BeefTV knows Seedream's sizes, and turns a ratio
-    // into pixels for the others.
-    return { model: m.id, displayName: m.name, capability: "image", protocol: "openai-image", authType: "bearer" };
+    const profile = { model: m.id, displayName: m.name, capability: "image", protocol: "openai-image", authType: "bearer" };
+    // Seedream: no capability config, BeefTV knows its sizes and sends it in
+    // Ark's format, where response_format can't be set.
+    if (/seedream/i.test(m.id)) return profile;
+    // The others (Nano Banana): BeefTV's own openai-image defaults, which it
+    // only takes whole, with one change: response_format url. The gateway
+    // keeps the image for a day and answers a link, which BeefTV downloads and
+    // resumes on its own; inline base64 is a multi-MB answer that is lost when
+    // a slow line stalls.
+    return { ...profile, capabilityConfig: { version: 1, image: urlImage() } };
   }
   if (m.kind === "video") {
     const resolutions = m.resolutions?.length ? m.resolutions : ["480p", "720p"];
@@ -170,5 +177,31 @@ export function buildChannel({ apiKey, models, existing }) {
     apiFormat: "openai",
     models: [...profiles.map((p) => p.model), ...extraModels],
     modelProfiles: [...profiles, ...extraProfiles],
+  };
+}
+
+// BeefTV's default image capability for openai-image (backend/internal/
+// modelcatalog/capability_image.go, DefaultImageCapabilityConfig and
+// defaultImageSizeValues, read 2026-11-30), with response_format url.
+function urlImage() {
+  return {
+    references: { promptMaxChars: 32000, maxImages: 16, maxImageBytes: 30 * 1024 * 1024, maskSupported: true },
+    size: {
+      parameter: "size",
+      values: [
+        "auto", "1:1", "3:2", "2:3", "4:3", "3:4", "16:9", "21:9", "9:16",
+        "1024x1024", "1360x1024", "1024x1360", "1536x1024", "1024x1536", "1024x1280", "1280x1024", "2048x880", "1824x1024", "1024x1824",
+        "2048x2048", "2304x1728", "1728x2304", "2496x1664", "1664x2496", "1792x2240", "2240x1792", "3024x1296", "2560x1440", "1440x2560",
+        "2880x2880", "3264x2448", "2448x3264", "3504x2336", "2336x3504", "2560x3200", "3200x2560", "3808x1632", "3840x2160", "2160x3840",
+      ],
+      default: "1:1",
+      allowCustom: true,
+    },
+    quality: { supported: true, values: ["auto", "low", "medium", "high"], default: "auto" },
+    transparentBackground: { supported: true, default: false },
+    sequentialGeneration: { supported: false, default: false },
+    responseFormat: { supported: true, value: "url" },
+    outputFormat: { supported: true },
+    maxOutputs: 15,
   };
 }
