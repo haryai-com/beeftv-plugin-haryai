@@ -1,4 +1,4 @@
-// Generated from HaryAI's model catalog (what https://haryai.com/models.json serves) on 2026-11-28.
+// Generated from HaryAI's model catalog (what https://haryai.com/models.json serves) on 2026-12-03.
 export const SNAPSHOT = [
   {
     "id": "deepseek-flash",

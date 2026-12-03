@@ -9,6 +9,8 @@ export const CHANNEL_ID = "haryai";
 export const CHANNEL_NAME = "HaryAI";
 export const BASE_URL = "https://api.haryai.com";
 export const MODELS_URL = "https://haryai.com/models.json";
+// Names 0.1.0 wrote that no longer exist: a sync takes them off the channel.
+const RETIRED_MODEL_IDS = ["dreamina-seedance-2-5-260628-unlock", "dreamina-seedance-2-5-flash-261115-unlock"];
 
 /** The public list, or the one shipped with this version when it can't be read. */
 async function loadCatalog() {
@@ -164,7 +166,8 @@ export function profileOf(m) {
 /** The channel to write. Models the user added to it by hand are kept. */
 export function buildChannel({ apiKey, models, existing }) {
   const profiles = models.map(profileOf).filter(Boolean);
-  const ours = new Set(profiles.map((p) => p.model));
+  // Any HaryAI name is ours to write or drop; anything else was added by hand.
+  const ours = new Set([...RETIRED_MODEL_IDS, ...SNAPSHOT.map((m) => m.id), ...profiles.map((p) => p.model)]);
   const extraModels = (existing?.models || []).filter((id) => typeof id === "string" && !ours.has(id));
   const extraProfiles = (existing?.modelProfiles || []).filter((p) => p && extraModels.includes(p.model));
   return {
@@ -182,10 +185,11 @@ export function buildChannel({ apiKey, models, existing }) {
 
 // BeefTV's default image capability for openai-image (backend/internal/
 // modelcatalog/capability_image.go, DefaultImageCapabilityConfig and
-// defaultImageSizeValues, read 2026-11-30), with response_format url.
+// defaultImageSizeValues, read 2026-11-30), with response_format url, and
+// without a mask or more than one image per request: Nano Banana takes neither.
 function urlImage() {
   return {
-    references: { promptMaxChars: 32000, maxImages: 16, maxImageBytes: 30 * 1024 * 1024, maskSupported: true },
+    references: { promptMaxChars: 32000, maxImages: 16, maxImageBytes: 30 * 1024 * 1024, maskSupported: false },
     size: {
       parameter: "size",
       values: [
@@ -202,6 +206,6 @@ function urlImage() {
     sequentialGeneration: { supported: false, default: false },
     responseFormat: { supported: true, value: "url" },
     outputFormat: { supported: true },
-    maxOutputs: 15,
+    maxOutputs: 1,
   };
 }

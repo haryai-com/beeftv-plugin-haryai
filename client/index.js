@@ -25,6 +25,7 @@ export function activate(host) {
     const [error, setError] = React.useState("");
 
     const sync = async () => {
+      if (busy) return;
       const key = apiKey.trim();
       if (!key && !existing?.hasApiKey) {
         setError("请填写 HaryAI API Key");
