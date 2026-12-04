@@ -1,4 +1,4 @@
-// Generated from HaryAI's model catalog (what https://haryai.com/models.json serves) on 2026-12-03.
+// Generated from HaryAI's model catalog (what https://haryai.com/models.json serves) on 2026-12-04.
 export const SNAPSHOT = [
   {
     "id": "deepseek-flash",
@@ -11,6 +11,12 @@ export const SNAPSHOT = [
     "kind": "chat",
     "name": "DeepSeek V4 Pro",
     "readsImages": false
+  },
+  {
+    "id": "MiniMax-M4",
+    "kind": "chat",
+    "name": "MiniMax M4",
+    "readsImages": true
   },
   {
     "id": "dola-seedream-5-5-261028",
