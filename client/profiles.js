@@ -71,12 +71,14 @@ export async function loadModels(apiKey, savedIds) {
   return mine.length ? mine : catalog;
 }
 
-// Seedance's reference limits per request (Volcengine Ark, "创建视频生成任务"):
-// 2.5 takes 30 images, 10 videos and 10 audio clips; Flash 10 / 5 / 5. Clips
-// run 2 to 30 s each, videos 30 s together.
+// Seedance's reference limits per request (Volcengine Ark, "创建视频生成任务"),
+// from the model's card: 2.5 takes 30 images, 10 videos and 10 audio clips,
+// Flash 10 / 5 / 5, 2.0 9 / 3 / 3. A clip runs 2 s up to references.seconds
+// (2.5: 30, 2.0: 15), and each kind together at most that.
 function seedanceReferences(m) {
   const flash = m.id.includes("flash");
   const max = m.references;
+  const seconds = max?.seconds ?? 30;
   return {
     promptMaxChars: 4000,
     minImages: 0,
@@ -85,14 +87,14 @@ function seedanceReferences(m) {
     maxVideos: max?.video ?? (flash ? 5 : 10),
     maxVideoBytes: 200 * 1024 * 1024,
     minVideoDurationSeconds: 2,
-    maxVideoDurationSeconds: 30,
-    maxVideoTotalDurationSeconds: 30,
+    maxVideoDurationSeconds: seconds,
+    maxVideoTotalDurationSeconds: seconds,
     minVideoHeight: 480,
     maxAudios: max?.audio ?? (flash ? 5 : 10),
     maxAudioBytes: 15 * 1024 * 1024,
     minAudioDurationSeconds: 2,
-    maxAudioDurationSeconds: 30,
-    maxAudioTotalDurationSeconds: 30,
+    maxAudioDurationSeconds: seconds,
+    maxAudioTotalDurationSeconds: seconds,
     maxTotalReferences: 0,
   };
 }

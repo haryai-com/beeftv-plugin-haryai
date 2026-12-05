@@ -88,7 +88,8 @@ export const SNAPSHOT = [
     "references": {
       "image": 30,
       "video": 10,
-      "audio": 10
+      "audio": 10,
+      "seconds": 30
     },
     "draft": true
   },
@@ -108,7 +109,8 @@ export const SNAPSHOT = [
     "references": {
       "image": 30,
       "video": 10,
-      "audio": 10
+      "audio": 10,
+      "seconds": 30
     },
     "draft": true
   },
@@ -127,7 +129,8 @@ export const SNAPSHOT = [
     "references": {
       "image": 10,
       "video": 5,
-      "audio": 5
+      "audio": 5,
+      "seconds": 30
     },
     "draft": false
   },
@@ -146,7 +149,130 @@ export const SNAPSHOT = [
     "references": {
       "image": 10,
       "video": 5,
-      "audio": 5
+      "audio": 5,
+      "seconds": 30
+    },
+    "draft": false
+  },
+  {
+    "id": "doubao-seedance-2-0-260128",
+    "kind": "video",
+    "name": "Seedance 2.0",
+    "resolutions": [
+      "480p",
+      "720p",
+      "1080p"
+    ],
+    "seconds": {
+      "min": 4,
+      "max": 15
+    },
+    "references": {
+      "image": 9,
+      "video": 3,
+      "audio": 3,
+      "seconds": 15
+    },
+    "draft": false
+  },
+  {
+    "id": "dreamina-seedance-2-0-260128",
+    "kind": "video",
+    "name": "Seedance 2.0 Unlock",
+    "resolutions": [
+      "480p",
+      "720p",
+      "1080p"
+    ],
+    "seconds": {
+      "min": 4,
+      "max": 15
+    },
+    "references": {
+      "image": 9,
+      "video": 3,
+      "audio": 3,
+      "seconds": 15
+    },
+    "draft": false
+  },
+  {
+    "id": "doubao-seedance-2-0-fast-260128",
+    "kind": "video",
+    "name": "Seedance 2.0 Fast",
+    "resolutions": [
+      "480p",
+      "720p"
+    ],
+    "seconds": {
+      "min": 4,
+      "max": 15
+    },
+    "references": {
+      "image": 9,
+      "video": 3,
+      "audio": 3,
+      "seconds": 15
+    },
+    "draft": false
+  },
+  {
+    "id": "dreamina-seedance-2-0-fast-260128",
+    "kind": "video",
+    "name": "Seedance 2.0 Fast Unlock",
+    "resolutions": [
+      "480p",
+      "720p"
+    ],
+    "seconds": {
+      "min": 4,
+      "max": 15
+    },
+    "references": {
+      "image": 9,
+      "video": 3,
+      "audio": 3,
+      "seconds": 15
+    },
+    "draft": false
+  },
+  {
+    "id": "doubao-seedance-2-0-mini-260615",
+    "kind": "video",
+    "name": "Seedance 2.0 mini",
+    "resolutions": [
+      "480p",
+      "720p"
+    ],
+    "seconds": {
+      "min": 4,
+      "max": 15
+    },
+    "references": {
+      "image": 9,
+      "video": 3,
+      "audio": 3,
+      "seconds": 15
+    },
+    "draft": false
+  },
+  {
+    "id": "dreamina-seedance-2-0-mini-260615",
+    "kind": "video",
+    "name": "Seedance 2.0 mini Unlock",
+    "resolutions": [
+      "480p",
+      "720p"
+    ],
+    "seconds": {
+      "min": 4,
+      "max": 15
+    },
+    "references": {
+      "image": 9,
+      "video": 3,
+      "audio": 3,
+      "seconds": 15
     },
     "draft": false
   }
