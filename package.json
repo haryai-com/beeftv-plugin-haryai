@@ -1,6 +1,6 @@
 {
   "name": "beeftv-plugin-haryai",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "description": "填一个 HaryAI API Key，一键把 HaryAI 的视频、图片和对话模型同步到 BeefTV 的模型服务。",
   "type": "module",
   "main": "./client/index.js",
