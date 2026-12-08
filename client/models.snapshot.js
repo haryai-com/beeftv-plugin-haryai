@@ -1,4 +1,4 @@
-// Generated from HaryAI's model catalog (what https://haryai.com/models.json serves) on 2026-12-05.
+// Generated from HaryAI's model catalog (what https://haryai.com/models.json serves) on 2026-12-08.
 export const SNAPSHOT = [
   {
     "id": "deepseek-flash",
@@ -91,7 +91,8 @@ export const SNAPSHOT = [
       "audio": 10,
       "seconds": 30
     },
-    "draft": true
+    "draft": true,
+    "api": "ark"
   },
   {
     "id": "dreamina-seedance-2-5-260628",
@@ -112,7 +113,8 @@ export const SNAPSHOT = [
       "audio": 10,
       "seconds": 30
     },
-    "draft": true
+    "draft": true,
+    "api": "ark"
   },
   {
     "id": "doubao-seedance-2-5-flash-261115",
@@ -132,7 +134,8 @@ export const SNAPSHOT = [
       "audio": 5,
       "seconds": 30
     },
-    "draft": false
+    "draft": false,
+    "api": "ark"
   },
   {
     "id": "dreamina-seedance-2-5-flash-261115",
@@ -152,7 +155,8 @@ export const SNAPSHOT = [
       "audio": 5,
       "seconds": 30
     },
-    "draft": false
+    "draft": false,
+    "api": "ark"
   },
   {
     "id": "doubao-seedance-2-0-260128",
@@ -173,7 +177,8 @@ export const SNAPSHOT = [
       "audio": 3,
       "seconds": 15
     },
-    "draft": false
+    "draft": false,
+    "api": "ark"
   },
   {
     "id": "dreamina-seedance-2-0-260128",
@@ -194,7 +199,8 @@ export const SNAPSHOT = [
       "audio": 3,
       "seconds": 15
     },
-    "draft": false
+    "draft": false,
+    "api": "ark"
   },
   {
     "id": "doubao-seedance-2-0-fast-260128",
@@ -214,7 +220,8 @@ export const SNAPSHOT = [
       "audio": 3,
       "seconds": 15
     },
-    "draft": false
+    "draft": false,
+    "api": "ark"
   },
   {
     "id": "dreamina-seedance-2-0-fast-260128",
@@ -234,7 +241,8 @@ export const SNAPSHOT = [
       "audio": 3,
       "seconds": 15
     },
-    "draft": false
+    "draft": false,
+    "api": "ark"
   },
   {
     "id": "doubao-seedance-2-0-mini-260615",
@@ -254,7 +262,8 @@ export const SNAPSHOT = [
       "audio": 3,
       "seconds": 15
     },
-    "draft": false
+    "draft": false,
+    "api": "ark"
   },
   {
     "id": "dreamina-seedance-2-0-mini-260615",
@@ -274,6 +283,29 @@ export const SNAPSHOT = [
       "audio": 3,
       "seconds": 15
     },
-    "draft": false
+    "draft": false,
+    "api": "ark"
+  },
+  {
+    "id": "happywan",
+    "kind": "video",
+    "name": "HappyWan",
+    "resolutions": [
+      "480p",
+      "720p",
+      "1080p"
+    ],
+    "seconds": {
+      "min": 2,
+      "max": 45
+    },
+    "references": {
+      "image": 50,
+      "video": 10,
+      "audio": 10,
+      "seconds": 45
+    },
+    "draft": false,
+    "api": "dashscope"
   }
 ];

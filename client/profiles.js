@@ -132,6 +132,9 @@ export function profileOf(m) {
     return { ...profile, capabilityConfig: { version: 1, image: urlImage() } };
   }
   if (m.kind === "video") {
+    // Only models called in Ark's format (Seedance): BeefTV's DashScope
+    // protocol doesn't send HappyWan's fields yet.
+    if (m.api && m.api !== "ark") return null;
     const resolutions = m.resolutions?.length ? m.resolutions : ["480p", "720p"];
     return {
       model: m.id,
