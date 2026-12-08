@@ -1,6 +1,6 @@
 # beeftv-plugin-haryai：在 BeefTV 里用 HaryAI 的模型
 
-填一个 [HaryAI](https://haryai.com/zh?utm_source=github&utm_medium=readme&utm_campaign=beeftv-plugin-haryai) 的 API Key，一键把 HaryAI 的模型同步到 BeefTV 的「设置 → 模型服务」，画布、视频生成、图片生成和创作助手里都能直接选。
+填入 [HaryAI](https://haryai.com/zh?utm_source=github&utm_medium=readme&utm_campaign=beeftv-plugin-haryai) 的 API Key，一键把 HaryAI 的模型同步到 BeefTV 的「设置 → 模型服务」，画布、视频生成、图片生成和创作助手里都能直接选。
 
 | 种类 | 模型 | 价格 |
 |---|---|---|
