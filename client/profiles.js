@@ -1,7 +1,8 @@
 // HaryAI's models (https://haryai.com/models.json) as a BeefTV model channel.
 // Every model uses a request format BeefTV already ships: chat-completion for
 // chat, openai-image for images (BeefTV sends Seedream in Ark's JSON format
-// itself), volcengine-ark-video for Seedance.
+// itself), volcengine-ark-video for Seedance, openai-videos-media-json for
+// HappyWan (the format BeefTV itself gives HappyWan on a custom channel).
 
 import { SNAPSHOT } from "./models.snapshot.js";
 
@@ -131,9 +132,8 @@ export function profileOf(m) {
     // a slow line stalls.
     return { ...profile, capabilityConfig: { version: 1, image: urlImage() } };
   }
+  if (m.kind === "video" && m.api === "dashscope") return mediaArrayProfile(m);
   if (m.kind === "video") {
-    // Only models called in Ark's format (Seedance): BeefTV's DashScope
-    // protocol doesn't send HappyWan's fields yet.
     if (m.api && m.api !== "ark") return null;
     const resolutions = m.resolutions?.length ? m.resolutions : ["480p", "720p"];
     return {
@@ -166,6 +166,63 @@ export function profileOf(m) {
     };
   }
   return null;
+}
+
+/**
+ * HappyWan (a model whose card says api dashscope) through BeefTV's media-array
+ * /v1/videos protocol: references in one media list, whole seconds, and a pixel
+ * canvas per ratio (16:9 sends 1344x768), which the gateway serves at 720p;
+ * the protocol has no resolution of its own. A reference video goes to the
+ * route that edits and extends (the gateway's choice, nothing to set here).
+ */
+function mediaArrayProfile(m) {
+  const max = m.references || {};
+  const seconds = max.seconds ?? 45;
+  return {
+    model: m.id,
+    displayName: m.name,
+    capability: "video",
+    protocol: "openai-videos-media-json",
+    authType: "bearer",
+    capabilityConfig: {
+      version: 1,
+      video: {
+        references: {
+          promptMaxChars: 25000,
+          minImages: 0,
+          maxImages: max.image ?? 50,
+          maxImageBytes: 30 * 1024 * 1024,
+          maxVideos: max.video ?? 10,
+          maxVideoBytes: 100 * 1024 * 1024,
+          minVideoDurationSeconds: 2,
+          maxVideoDurationSeconds: seconds,
+          maxVideoTotalDurationSeconds: seconds,
+          minVideoHeight: 240,
+          maxAudios: max.audio ?? 10,
+          maxAudioBytes: 15 * 1024 * 1024,
+          minAudioDurationSeconds: 2,
+          maxAudioDurationSeconds: seconds,
+          maxAudioTotalDurationSeconds: seconds,
+          maxTotalReferences: 0,
+        },
+        duration: { selection: "range", min: m.seconds?.min ?? 2, max: m.seconds?.max ?? 45, step: 1, default: 5 },
+        ratios: ["16:9", "9:16", "1:1", "4:3", "3:4", "21:9"],
+        defaultRatio: "16:9",
+        resolutions: ["720p"],
+        defaultResolution: "720p",
+        // Sound is on (the model's default); the protocol sends no switch.
+        generateAudio: { supported: false, default: true },
+        watermark: { supported: false, default: false },
+        draft: { supported: false, default: false },
+        operations: ["text_to_video", "image_to_video", "reference_to_video"],
+        defaultOperation: "text_to_video",
+        operationReferences: {
+          text_to_video: { maxImages: 0, maxVideos: 0, maxAudios: 0 },
+          image_to_video: { minImages: 1, maxImages: 2, maxVideos: 0, maxAudios: 0 },
+        },
+      },
+    },
+  };
 }
 
 /** The channel to write. Models the user added to it by hand are kept. */
