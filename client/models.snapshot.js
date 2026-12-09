@@ -77,6 +77,16 @@ export const SNAPSHOT = [
     ]
   },
   {
+    "id": "gemini-nano-banana-3",
+    "kind": "image",
+    "name": "Nano Banana 3",
+    "sizes": [
+      "1K",
+      "2K",
+      "4K"
+    ]
+  },
+  {
     "id": "gemini-nano-banana-2.1",
     "kind": "image",
     "name": "Nano Banana 2.1",
