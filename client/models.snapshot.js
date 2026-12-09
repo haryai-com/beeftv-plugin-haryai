@@ -1,4 +1,4 @@
-// Generated from HaryAI's model catalog (what https://haryai.com/models.json serves) on 2026-12-08.
+// Generated from HaryAI's model catalog (what https://haryai.com/models.json serves) on 2026-12-09.
 export const SNAPSHOT = [
   {
     "id": "deepseek-flash",
@@ -43,6 +43,30 @@ export const SNAPSHOT = [
     "readsImages": true
   },
   {
+    "id": "gpt-6.2-sol",
+    "kind": "chat",
+    "name": "GPT-6.2 Sol",
+    "readsImages": true
+  },
+  {
+    "id": "gpt-6.2-astra",
+    "kind": "chat",
+    "name": "GPT-6.2 Astra",
+    "readsImages": true
+  },
+  {
+    "id": "gpt-6.1-terra",
+    "kind": "chat",
+    "name": "GPT-6.1 Terra",
+    "readsImages": true
+  },
+  {
+    "id": "gpt-6-luna",
+    "kind": "chat",
+    "name": "GPT-6 Luna",
+    "readsImages": true
+  },
+  {
     "id": "dola-seedream-5-5-261028",
     "kind": "image",
     "name": "Seedream 5.5",
@@ -66,6 +90,26 @@ export const SNAPSHOT = [
     "id": "gemini-3.1-flash-image",
     "kind": "image",
     "name": "Nano Banana 2",
+    "sizes": [
+      "1K",
+      "2K",
+      "4K"
+    ]
+  },
+  {
+    "id": "gpt-image-2.6-sunburst",
+    "kind": "image",
+    "name": "GPT-Image 2.6 Sunburst",
+    "sizes": [
+      "1K",
+      "2K",
+      "4K"
+    ]
+  },
+  {
+    "id": "gpt-image-2.6-flare",
+    "kind": "image",
+    "name": "GPT-Image 2.6 Flare",
     "sizes": [
       "1K",
       "2K",
