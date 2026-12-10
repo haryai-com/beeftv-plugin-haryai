@@ -1,8 +1,9 @@
 // HaryAI's models (https://haryai.com/models.json) as a BeefTV model channel.
-// Every model uses a request format BeefTV already ships: chat-completion for
-// chat, openai-image for images (BeefTV sends Seedream in Ark's JSON format
-// itself), volcengine-ark-video for Seedance, openai-videos-media-json for
-// HappyWan (the format BeefTV itself gives HappyWan on a custom channel).
+// Chat, images and Seedance use request formats BeefTV ships: chat-completion
+// for chat, openai-image for images (BeefTV sends Seedream in Ark's JSON format
+// itself) and volcengine-ark-video for Seedance. HappyWan uses haryai-happywan,
+// the protocol this package declares (package.json, beeftv.contributes):
+// Alibaba's own DashScope format, which no BeefTV protocol sends for it.
 
 import { SNAPSHOT } from "./models.snapshot.js";
 
@@ -132,7 +133,7 @@ export function profileOf(m) {
     // a slow line stalls.
     return { ...profile, capabilityConfig: { version: 1, image: urlImage() } };
   }
-  if (m.kind === "video" && m.api === "dashscope") return mediaArrayProfile(m);
+  if (m.kind === "video" && m.api === "dashscope") return happywanProfile(m);
   if (m.kind === "video") {
     if (m.api && m.api !== "ark") return null;
     const resolutions = m.resolutions?.length ? m.resolutions : ["480p", "720p"];
@@ -169,20 +170,21 @@ export function profileOf(m) {
 }
 
 /**
- * HappyWan (a model whose card says api dashscope) through BeefTV's media-array
- * /v1/videos protocol: references in one media list, whole seconds, and a pixel
- * canvas per ratio (16:9 sends 1344x768), which the gateway serves at 720p;
- * the protocol has no resolution of its own. A reference video goes to the
- * route that edits and extends (the gateway's choice, nothing to set here).
+ * HappyWan (a model whose card says api dashscope) through haryai-happywan:
+ * DashScope's video-synthesis request with input.media, resolution, ratio,
+ * audio and watermark, every reference inline (the gateway stores data URLs).
+ * A video edit (inpaint) sends reference_task_type edit and duration -1 (the
+ * output follows the input video), extend sends extend.
  */
-function mediaArrayProfile(m) {
+function happywanProfile(m) {
   const max = m.references || {};
   const seconds = max.seconds ?? 45;
+  const resolutions = m.resolutions?.length ? m.resolutions : ["480p", "720p", "1080p"];
   return {
     model: m.id,
     displayName: m.name,
     capability: "video",
-    protocol: "openai-videos-media-json",
+    protocol: "haryai-happywan",
     authType: "bearer",
     capabilityConfig: {
       version: 1,
@@ -206,15 +208,14 @@ function mediaArrayProfile(m) {
           maxTotalReferences: 0,
         },
         duration: { selection: "range", min: m.seconds?.min ?? 2, max: m.seconds?.max ?? 45, step: 1, default: 5 },
-        ratios: ["16:9", "9:16", "1:1", "4:3", "3:4", "21:9"],
+        ratios: ["16:9", "9:16", "1:1", "4:3", "3:4", "21:9", "adaptive"],
         defaultRatio: "16:9",
-        resolutions: ["720p"],
-        defaultResolution: "720p",
-        // Sound is on (the model's default); the protocol sends no switch.
-        generateAudio: { supported: false, default: true },
-        watermark: { supported: false, default: false },
+        resolutions,
+        defaultResolution: resolutions.includes("720p") ? "720p" : resolutions[0],
+        generateAudio: { supported: true, default: true },
+        watermark: { supported: true, default: false },
         draft: { supported: false, default: false },
-        operations: ["text_to_video", "image_to_video", "reference_to_video"],
+        operations: ["text_to_video", "image_to_video", "reference_to_video", "inpaint", "extend"],
         defaultOperation: "text_to_video",
         operationReferences: {
           text_to_video: { maxImages: 0, maxVideos: 0, maxAudios: 0 },

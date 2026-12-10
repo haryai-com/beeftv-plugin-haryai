@@ -21,6 +21,7 @@
 ## 说明
 
 - Seedance 支持文生视频、首尾帧和全能参考（参考图、参考视频、参考音频）。参考视频每段 2 到 30 秒，合计不超过 30 秒，至少 480p。
+- HappyWan 用插件自带的接口格式「HaryAI HappyWan」，按阿里云百炼的原生格式发请求，不再经过 OpenAI 的 /v1/videos。支持文生视频、首尾帧、参考图（最多 50 张）、参考视频和参考音频（各最多 10 段，合计不超过 45 秒）、视频编辑和续写；分辨率 480P、720P、1080P，画幅、声音和水印都能选。参考素材直接随请求发给 HaryAI，不需要公网链接。
 - 按用量从 HaryAI 余额扣费，失败的任务不扣费。全部价格见 [价格页](https://haryai.com/zh/pricing?utm_source=github&utm_medium=readme&utm_campaign=beeftv-plugin-haryai)。
 - 插件只写入它自己的「HaryAI」渠道，不改动其他渠道。
 

@@ -1,6 +1,6 @@
 {
   "name": "beeftv-plugin-haryai",
-  "version": "0.4.5",
+  "version": "0.5.0",
   "description": "填入 HaryAI 的 API Key，一键把 HaryAI 的视频、图片和对话模型同步到 BeefTV 的模型服务。",
   "type": "module",
   "main": "./client/index.js",
@@ -33,6 +33,619 @@
     "permissions": [
       "settings.write",
       "ui.slot"
-    ]
+    ],
+    "contributes": {
+      "providers": [
+        {
+          "id": "haryai-happywan",
+          "label": "HaryAI HappyWan",
+          "capabilities": [
+            "video"
+          ],
+          "scopes": [
+            "admin.system-channel",
+            "user.custom-channel",
+            "canvas",
+            "creation",
+            "agent"
+          ],
+          "baseUrl": "https://api.haryai.com",
+          "requiresPublicMediaUrls": false,
+          "mediaTransport": {
+            "image": "inline",
+            "video": "inline",
+            "audio": "inline"
+          },
+          "auth": {
+            "type": "bearer",
+            "field": "apiKey"
+          },
+          "variables": [
+            {
+              "name": "op",
+              "value": {
+                "$lower": {
+                  "$trim": {
+                    "$ref": "request.operation"
+                  }
+                }
+              }
+            },
+            {
+              "name": "images",
+              "value": {
+                "$sortByOrder": {
+                  "$ref": "request.images"
+                }
+              }
+            },
+            {
+              "name": "hasVideo",
+              "value": {
+                "$gt": [
+                  {
+                    "$len": {
+                      "$ref": "request.videos"
+                    }
+                  },
+                  0
+                ]
+              }
+            },
+            {
+              "name": "edit",
+              "value": {
+                "$and": [
+                  {
+                    "$ref": "vars.hasVideo"
+                  },
+                  {
+                    "$in": [
+                      {
+                        "$ref": "vars.op"
+                      },
+                      [
+                        "inpaint",
+                        "replace_element",
+                        "style_transfer"
+                      ]
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "name": "explicitFrames",
+              "value": {
+                "$len": {
+                  "$filter": {
+                    "from": {
+                      "$ref": "vars.images"
+                    },
+                    "as": "m",
+                    "where": {
+                      "$in": [
+                        {
+                          "$ref": "m.role"
+                        },
+                        [
+                          "first_frame",
+                          "last_frame"
+                        ]
+                      ]
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "name": "implicitFrames",
+              "value": {
+                "$and": [
+                  {
+                    "$eq": [
+                      {
+                        "$ref": "vars.op"
+                      },
+                      "image_to_video"
+                    ]
+                  },
+                  {
+                    "$eq": [
+                      {
+                        "$ref": "vars.explicitFrames"
+                      },
+                      0
+                    ]
+                  },
+                  {
+                    "$eq": [
+                      {
+                        "$len": {
+                          "$ref": "request.videos"
+                        }
+                      },
+                      0
+                    ]
+                  },
+                  {
+                    "$eq": [
+                      {
+                        "$len": {
+                          "$ref": "request.audios"
+                        }
+                      },
+                      0
+                    ]
+                  }
+                ]
+              }
+            }
+          ],
+          "validations": [
+            {
+              "assert": {
+                "$ne": [
+                  {
+                    "$trim": {
+                      "$ref": "request.prompt"
+                    }
+                  },
+                  ""
+                ]
+              },
+              "message": "HappyWan 需要填写提示词，带参考素材时也一样"
+            },
+            {
+              "assert": {
+                "$or": [
+                  {
+                    "$eq": [
+                      {
+                        "$ref": "vars.explicitFrames"
+                      },
+                      0
+                    ]
+                  },
+                  {
+                    "$and": [
+                      {
+                        "$eq": [
+                          {
+                            "$len": {
+                              "$filter": {
+                                "from": {
+                                  "$ref": "vars.images"
+                                },
+                                "as": "m",
+                                "where": {
+                                  "$not": {
+                                    "$in": [
+                                      {
+                                        "$ref": "m.role"
+                                      },
+                                      [
+                                        "first_frame",
+                                        "last_frame"
+                                      ]
+                                    ]
+                                  }
+                                }
+                              }
+                            }
+                          },
+                          0
+                        ]
+                      },
+                      {
+                        "$eq": [
+                          {
+                            "$len": {
+                              "$ref": "request.videos"
+                            }
+                          },
+                          0
+                        ]
+                      },
+                      {
+                        "$eq": [
+                          {
+                            "$len": {
+                              "$ref": "request.audios"
+                            }
+                          },
+                          0
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              "message": "HappyWan 的首尾帧不能和参考图、参考视频、参考音频一起用"
+            },
+            {
+              "assert": {
+                "$or": [
+                  {
+                    "$eq": [
+                      {
+                        "$len": {
+                          "$filter": {
+                            "from": {
+                              "$ref": "vars.images"
+                            },
+                            "as": "m",
+                            "where": {
+                              "$in": [
+                                {
+                                  "$ref": "m.role"
+                                },
+                                [
+                                  "last_frame"
+                                ]
+                              ]
+                            }
+                          }
+                        }
+                      },
+                      0
+                    ]
+                  },
+                  {
+                    "$gt": [
+                      {
+                        "$len": {
+                          "$filter": {
+                            "from": {
+                              "$ref": "vars.images"
+                            },
+                            "as": "m",
+                            "where": {
+                              "$in": [
+                                {
+                                  "$ref": "m.role"
+                                },
+                                [
+                                  "first_frame"
+                                ]
+                              ]
+                            }
+                          }
+                        }
+                      },
+                      0
+                    ]
+                  }
+                ]
+              },
+              "message": "HappyWan 用尾帧时也需要首帧"
+            }
+          ],
+          "create": {
+            "method": "POST",
+            "path": "/api/v1/services/aigc/video-generation/video-synthesis",
+            "originPath": true,
+            "contentType": "application/json",
+            "headers": {
+              "X-DashScope-Async": "enable"
+            },
+            "body": {
+              "model": {
+                "$ref": "request.model"
+              },
+              "input": {
+                "prompt": {
+                  "$ref": "request.prompt"
+                },
+                "media": {
+                  "$omitEmpty": {
+                    "$concatArrays": [
+                      {
+                        "$map": {
+                          "from": {
+                            "$ref": "vars.images"
+                          },
+                          "as": "media",
+                          "in": {
+                            "type": {
+                              "$switch": {
+                                "cases": [
+                                  {
+                                    "when": {
+                                      "$eq": [
+                                        {
+                                          "$ref": "media.role"
+                                        },
+                                        "first_frame"
+                                      ]
+                                    },
+                                    "then": "first_frame"
+                                  },
+                                  {
+                                    "when": {
+                                      "$eq": [
+                                        {
+                                          "$ref": "media.role"
+                                        },
+                                        "last_frame"
+                                      ]
+                                    },
+                                    "then": "last_frame"
+                                  },
+                                  {
+                                    "when": {
+                                      "$and": [
+                                        {
+                                          "$ref": "vars.implicitFrames"
+                                        },
+                                        {
+                                          "$eq": [
+                                            {
+                                              "$ref": "mediaIndex"
+                                            },
+                                            0
+                                          ]
+                                        }
+                                      ]
+                                    },
+                                    "then": "first_frame"
+                                  },
+                                  {
+                                    "when": {
+                                      "$and": [
+                                        {
+                                          "$ref": "vars.implicitFrames"
+                                        },
+                                        {
+                                          "$eq": [
+                                            {
+                                              "$ref": "mediaIndex"
+                                            },
+                                            1
+                                          ]
+                                        }
+                                      ]
+                                    },
+                                    "then": "last_frame"
+                                  }
+                                ],
+                                "default": "reference_image"
+                              }
+                            },
+                            "url": {
+                              "$ref": "media.value"
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "$map": {
+                          "from": {
+                            "$sortByOrder": {
+                              "$ref": "request.videos"
+                            }
+                          },
+                          "as": "media",
+                          "in": {
+                            "type": "reference_video",
+                            "url": {
+                              "$ref": "media.value"
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "$map": {
+                          "from": {
+                            "$sortByOrder": {
+                              "$ref": "request.audios"
+                            }
+                          },
+                          "as": "media",
+                          "in": {
+                            "type": "reference_audio",
+                            "url": {
+                              "$ref": "media.value"
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  }
+                }
+              },
+              "parameters": {
+                "resolution": {
+                  "$omitEmpty": {
+                    "$upper": {
+                      "$trim": {
+                        "$ref": "request.resolution"
+                      }
+                    }
+                  }
+                },
+                "ratio": {
+                  "$omitEmpty": {
+                    "$switch": {
+                      "cases": [
+                        {
+                          "when": {
+                            "$eq": [
+                              {
+                                "$trim": {
+                                  "$ref": "request.aspectRatio"
+                                }
+                              },
+                              ""
+                            ]
+                          },
+                          "then": null
+                        },
+                        {
+                          "when": {
+                            "$in": [
+                              {
+                                "$trim": {
+                                  "$ref": "request.aspectRatio"
+                                }
+                              },
+                              [
+                                "21:9",
+                                "16:9",
+                                "4:3",
+                                "1:1",
+                                "3:4",
+                                "9:16"
+                              ]
+                            ]
+                          },
+                          "then": {
+                            "$trim": {
+                              "$ref": "request.aspectRatio"
+                            }
+                          }
+                        }
+                      ],
+                      "default": "adaptive"
+                    }
+                  }
+                },
+                "duration": {
+                  "$omitEmpty": {
+                    "$switch": {
+                      "cases": [
+                        {
+                          "when": {
+                            "$ref": "vars.edit"
+                          },
+                          "then": -1
+                        },
+                        {
+                          "when": {
+                            "$gt": [
+                              {
+                                "$ref": "request.duration"
+                              },
+                              0
+                            ]
+                          },
+                          "then": {
+                            "$ref": "request.duration"
+                          }
+                        }
+                      ],
+                      "default": null
+                    }
+                  }
+                },
+                "audio": {
+                  "$ref": "request.generateAudio"
+                },
+                "watermark": {
+                  "$ref": "request.watermark"
+                },
+                "seed": {
+                  "$omitEmpty": {
+                    "$ref": "request.providerOptions.haryai-happywan.seed"
+                  }
+                },
+                "reference_task_type": {
+                  "$omitEmpty": {
+                    "$switch": {
+                      "cases": [
+                        {
+                          "when": {
+                            "$not": {
+                              "$ref": "vars.hasVideo"
+                            }
+                          },
+                          "then": null
+                        },
+                        {
+                          "when": {
+                            "$ref": "vars.edit"
+                          },
+                          "then": "edit"
+                        },
+                        {
+                          "when": {
+                            "$eq": [
+                              {
+                                "$ref": "vars.op"
+                              },
+                              "extend"
+                            ]
+                          },
+                          "then": "extend"
+                        },
+                        {
+                          "when": {
+                            "$eq": [
+                              {
+                                "$ref": "vars.op"
+                              },
+                              "reference_to_video"
+                            ]
+                          },
+                          "then": "reference"
+                        }
+                      ],
+                      "default": null
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "poll": {
+            "method": "GET",
+            "path": "/api/v1/tasks/{{taskId}}",
+            "originPath": true
+          },
+          "response": {
+            "taskId": {
+              "$coalesce": [
+                {
+                  "$ref": "response.output.task_id"
+                },
+                {
+                  "$ref": "taskId"
+                }
+              ]
+            },
+            "status": {
+              "$coalesce": [
+                {
+                  "$ref": "response.output.task_status"
+                },
+                "pending"
+              ]
+            },
+            "message": {
+              "$coalesce": [
+                {
+                  "$ref": "response.output.message"
+                },
+                {
+                  "$ref": "response.message"
+                }
+              ]
+            },
+            "videos": {
+              "$ref": "response.output.video_url"
+            },
+            "errorPaths": [
+              "code",
+              "output.code"
+            ],
+            "messagePaths": [
+              "message",
+              "output.message"
+            ],
+            "resultEphemeral": true
+          }
+        }
+      ]
+    }
   }
 }
