@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.5.1
+
+- HappyWan no longer sends `parameters.seed`: Alibaba's HappyWan API
+  reference doesn't document it, and HaryAI refuses any field it doesn't
+  document (`seed` set in the provider options of 0.5.0 gets a 400). The
+  request carries only `input.prompt`, `input.media` and the documented
+  parameters.
+
 ## 0.5.0
 
 - HappyWan runs on the plugin's own protocol, `haryai-happywan` (declared in
