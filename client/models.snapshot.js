@@ -1,4 +1,4 @@
-// Generated from HaryAI's model catalog (what https://haryai.com/models.json serves) on 2026-12-10.
+// Generated from HaryAI's model catalog (what https://haryai.com/models.json serves) on 2026-12-11.
 export const SNAPSHOT = [
   {
     "id": "deepseek-flash",
@@ -361,5 +361,33 @@ export const SNAPSHOT = [
     },
     "draft": false,
     "api": "dashscope"
+  },
+  {
+    "id": "doubao-seed-audio-1-5-261128",
+    "kind": "audio",
+    "name": "Seed Audio 1.5",
+    "seconds": {
+      "max": 360
+    },
+    "references": {
+      "audio": 6,
+      "image": 1,
+      "video": 1
+    },
+    "api": "ark"
+  },
+  {
+    "id": "dola-seed-audio-1-5-261128",
+    "kind": "audio",
+    "name": "Seed Audio 1.5 Unlock",
+    "seconds": {
+      "max": 360
+    },
+    "references": {
+      "audio": 6,
+      "image": 1,
+      "video": 1
+    },
+    "api": "ark"
   }
 ];
