@@ -1,9 +1,9 @@
-// Generated from HaryAI's model catalog (what https://haryai.com/models.json serves) on 2026-12-11.
+// Generated from HaryAI's model catalog (what https://haryai.com/models.json serves) on 2026-12-15.
 export const SNAPSHOT = [
   {
     "id": "deepseek-flash",
     "kind": "chat",
-    "name": "DeepSeek V4.1 Flash",
+    "name": "DeepSeek V4.1 Flash 1017",
     "readsImages": true
   },
   {
@@ -11,6 +11,12 @@ export const SNAPSHOT = [
     "kind": "chat",
     "name": "DeepSeek V4 Pro",
     "readsImages": false
+  },
+  {
+    "id": "deepseek-v4.1-flash-1214",
+    "kind": "chat",
+    "name": "DeepSeek V4.1 Flash 1214",
+    "readsImages": true
   },
   {
     "id": "MiniMax-M4",
