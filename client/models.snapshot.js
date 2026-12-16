@@ -381,7 +381,7 @@ export const SNAPSHOT = [
       "max": 45
     },
     "references": {
-      "image": 2,
+      "image": 0,
       "video": 0,
       "audio": 0,
       "seconds": 0
@@ -402,7 +402,7 @@ export const SNAPSHOT = [
       "max": 45
     },
     "references": {
-      "image": 2,
+      "image": 0,
       "video": 0,
       "audio": 0,
       "seconds": 0

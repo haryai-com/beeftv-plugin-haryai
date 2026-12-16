@@ -77,6 +77,11 @@ export async function loadModels(apiKey, savedIds) {
 // from the model's card: 2.5 takes 30 images, 10 videos and 10 audio clips,
 // Flash 10 / 5 / 5, 2.0 9 / 3 / 3. A clip runs 2 s up to references.seconds
 // (2.5: 30, 2.0: 15), and each kind together at most that.
+// A model that takes no reference images (references.image 0, Kling) still
+// takes a first and a last frame: BeefTV's image limit for it is those two.
+const FRAMES = 2;
+const takesReferences = (m) => !m.references || m.references.image > 0 || m.references.video > 0 || m.references.audio > 0;
+
 function seedanceReferences(m) {
   const flash = m.id.includes("flash");
   const max = m.references;
@@ -84,7 +89,7 @@ function seedanceReferences(m) {
   return {
     promptMaxChars: 4000,
     minImages: 0,
-    maxImages: max?.image ?? (flash ? 10 : 30),
+    maxImages: takesReferences(m) ? (max?.image ?? (flash ? 10 : 30)) : FRAMES,
     maxImageBytes: 30 * 1024 * 1024,
     maxVideos: max?.video ?? (flash ? 5 : 10),
     maxVideoBytes: 200 * 1024 * 1024,
@@ -156,11 +161,11 @@ export function profileOf(m) {
           watermark: { supported: true, default: false },
           // Draft mode: a 480p draft, then its 1080p final (Seedance 2.5 only).
           draft: { supported: m.draft === true, default: false },
-          operations: ["text_to_video", "image_to_video", ...(m.nativeApi === "kling" ? [] : ["reference_to_video"]), ...(m.draft === true ? ["draft_to_final"] : [])],
+          operations: ["text_to_video", "image_to_video", ...(takesReferences(m) ? ["reference_to_video"] : []), ...(m.draft === true ? ["draft_to_final"] : [])],
           defaultOperation: "text_to_video",
           operationReferences: {
             text_to_video: { maxImages: 0, maxVideos: 0, maxAudios: 0 },
-            image_to_video: { minImages: 1, maxImages: 2, maxVideos: 0, maxAudios: 0 },
+            image_to_video: { minImages: 1, maxImages: FRAMES, maxVideos: 0, maxAudios: 0 },
           },
         },
       },

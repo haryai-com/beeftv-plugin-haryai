@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.6.1
+
+- Kling 4.5 Preview's card now says it takes no reference images
+  (`references.image` 0; HaryAI refuses `reference_image` on Kling). A model
+  that takes no reference images keeps an image limit of two, its first and
+  last frames, and is offered without reference-to-video (decided from the
+  card, not the model name).
+
 ## 0.5.1
 
 - HappyWan no longer sends `parameters.seed`: Alibaba's HappyWan API
