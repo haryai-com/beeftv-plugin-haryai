@@ -152,11 +152,11 @@ export function profileOf(m) {
           defaultRatio: "16:9",
           resolutions,
           defaultResolution: resolutions.includes("720p") ? "720p" : resolutions[0],
-          generateAudio: { supported: true, default: true },
+          generateAudio: { supported: m.audio !== "always", default: true },
           watermark: { supported: true, default: false },
           // Draft mode: a 480p draft, then its 1080p final (Seedance 2.5 only).
           draft: { supported: m.draft === true, default: false },
-          operations: ["text_to_video", "image_to_video", "reference_to_video", ...(m.draft === true ? ["draft_to_final"] : [])],
+          operations: ["text_to_video", "image_to_video", ...(m.nativeApi === "kling" ? [] : ["reference_to_video"]), ...(m.draft === true ? ["draft_to_final"] : [])],
           defaultOperation: "text_to_video",
           operationReferences: {
             text_to_video: { maxImages: 0, maxVideos: 0, maxAudios: 0 },

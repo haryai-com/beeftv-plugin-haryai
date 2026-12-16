@@ -1,4 +1,4 @@
-// Generated from HaryAI's model catalog (what https://haryai.com/models.json serves) on 2026-12-15.
+// Generated from HaryAI's model catalog (what https://haryai.com/models.json serves) on 2026-12-16.
 export const SNAPSHOT = [
   {
     "id": "deepseek-flash",
@@ -367,6 +367,48 @@ export const SNAPSHOT = [
     },
     "draft": false,
     "api": "dashscope"
+  },
+  {
+    "id": "kling-4.5-preview-cn",
+    "kind": "video",
+    "name": "Kling 4.5 Preview",
+    "resolutions": [
+      "480p",
+      "1080p"
+    ],
+    "seconds": {
+      "min": 3,
+      "max": 45
+    },
+    "references": {
+      "image": 2,
+      "video": 0,
+      "audio": 0,
+      "seconds": 0
+    },
+    "draft": true,
+    "api": "ark"
+  },
+  {
+    "id": "kling-4.5-preview",
+    "kind": "video",
+    "name": "Kling 4.5 Preview Unlock",
+    "resolutions": [
+      "480p",
+      "1080p"
+    ],
+    "seconds": {
+      "min": 3,
+      "max": 45
+    },
+    "references": {
+      "image": 2,
+      "video": 0,
+      "audio": 0,
+      "seconds": 0
+    },
+    "draft": true,
+    "api": "ark"
   },
   {
     "id": "doubao-seed-audio-1-5-261128",
