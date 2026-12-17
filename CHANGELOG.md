@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.6.2
+
+- HappyWan Unlock (`happywan-unlock`): HappyWan with fewer content limits,
+  in the fallback model list beside HappyWan.
+
 ## 0.6.1
 
 - Kling 4.5 Preview's card now says it takes no reference images
