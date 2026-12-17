@@ -1,4 +1,4 @@
-// Generated from HaryAI's model catalog (what https://haryai.com/models.json serves) on 2026-12-16.
+// Generated from HaryAI's model catalog (what https://haryai.com/models.json serves) on 2026-12-17.
 export const SNAPSHOT = [
   {
     "id": "deepseek-flash",
@@ -350,6 +350,28 @@ export const SNAPSHOT = [
     "id": "happywan",
     "kind": "video",
     "name": "HappyWan",
+    "resolutions": [
+      "480p",
+      "720p",
+      "1080p"
+    ],
+    "seconds": {
+      "min": 2,
+      "max": 45
+    },
+    "references": {
+      "image": 50,
+      "video": 10,
+      "audio": 10,
+      "seconds": 45
+    },
+    "draft": false,
+    "api": "dashscope"
+  },
+  {
+    "id": "happywan-unlock",
+    "kind": "video",
+    "name": "HappyWan Unlock",
     "resolutions": [
       "480p",
       "720p",
