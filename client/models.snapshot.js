@@ -1,4 +1,4 @@
-// Generated from HaryAI's model catalog (what https://haryai.com/models.json serves) on 2026-12-17.
+// Generated from HaryAI's model catalog (what https://haryai.com/models.json serves) on 2026-12-21.
 export const SNAPSHOT = [
   {
     "id": "deepseek-flash",
@@ -131,6 +131,48 @@ export const SNAPSHOT = [
       "2K",
       "4K"
     ]
+  },
+  {
+    "id": "doubao-seedance-2-6-261215",
+    "kind": "video",
+    "name": "Seedance 2.6",
+    "resolutions": [
+      "720p",
+      "1080p"
+    ],
+    "seconds": {
+      "min": 4,
+      "max": 30
+    },
+    "references": {
+      "image": 30,
+      "video": 10,
+      "audio": 10,
+      "seconds": 30
+    },
+    "draft": false,
+    "api": "ark"
+  },
+  {
+    "id": "dreamina-seedance-2-6-261215",
+    "kind": "video",
+    "name": "Seedance 2.6 Unlock",
+    "resolutions": [
+      "720p",
+      "1080p"
+    ],
+    "seconds": {
+      "min": 4,
+      "max": 30
+    },
+    "references": {
+      "image": 30,
+      "video": 10,
+      "audio": 10,
+      "seconds": 30
+    },
+    "draft": false,
+    "api": "ark"
   },
   {
     "id": "doubao-seedance-2-5-260628",
