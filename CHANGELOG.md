@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.6.3
+
+- Seedance 2.6 (`doubao-seedance-2-6-261215`) and Seedance 2.6 Unlock
+  (`dreamina-seedance-2-6-261215`) in the fallback model list: 720p and
+  1080p, 4 to 30 seconds, no draft.
+
 ## 0.6.2
 
 - HappyWan Unlock (`happywan-unlock`): HappyWan with fewer content limits,
