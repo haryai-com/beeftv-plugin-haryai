@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.6.4
+
+- Claude Opus 5.6 (`claude-opus-5-6`) and Claude Sonnet 5.6
+  (`claude-sonnet-5-6`) in the fallback model list.
+
 ## 0.6.3
 
 - Seedance 2.6 (`doubao-seedance-2-6-261215`) and Seedance 2.6 Unlock

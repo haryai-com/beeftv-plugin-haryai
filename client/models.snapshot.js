@@ -1,4 +1,4 @@
-// Generated from HaryAI's model catalog (what https://haryai.com/models.json serves) on 2026-12-21.
+// Generated from HaryAI's model catalog (what https://haryai.com/models.json serves) on 2026-12-22.
 export const SNAPSHOT = [
   {
     "id": "deepseek-flash",
@@ -25,6 +25,12 @@ export const SNAPSHOT = [
     "readsImages": true
   },
   {
+    "id": "claude-opus-5-6",
+    "kind": "chat",
+    "name": "Claude Opus 5.6",
+    "readsImages": true
+  },
+  {
     "id": "claude-opus-5-5",
     "kind": "chat",
     "name": "Claude Opus 5.5",
@@ -34,6 +40,12 @@ export const SNAPSHOT = [
     "id": "claude-fable-5-2",
     "kind": "chat",
     "name": "Claude Fable 5.2",
+    "readsImages": true
+  },
+  {
+    "id": "claude-sonnet-5-6",
+    "kind": "chat",
+    "name": "Claude Sonnet 5.6",
     "readsImages": true
   },
   {
