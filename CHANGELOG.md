@@ -9,7 +9,8 @@
 
 - Wan 3.0 (`wan3.0-video`) and GPT-6.3 Astra (`gpt-6.3-astra`) in the
   fallback model list. Wan 3.0 takes text, images, first and last frames and
-  reference videos, 2 to 30 seconds; it has no edit or extend operation.
+  reference videos, 2 to 30 seconds; to edit or extend a video, use it as a
+  reference video and say how in the prompt.
 
 ## 0.6.4
 
