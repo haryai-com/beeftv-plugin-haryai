@@ -1,9 +1,9 @@
-// Generated from HaryAI's model catalog (what https://haryai.com/models.json serves) on 2026-12-22.
+// Generated from HaryAI's model catalog (what https://haryai.com/models.json serves) on 2026-12-23.
 export const SNAPSHOT = [
   {
     "id": "deepseek-flash",
     "kind": "chat",
-    "name": "DeepSeek V4.1 Flash 1017",
+    "name": "DeepSeek V4.1 Flash",
     "readsImages": true
   },
   {
@@ -11,12 +11,6 @@ export const SNAPSHOT = [
     "kind": "chat",
     "name": "DeepSeek V4 Pro",
     "readsImages": false
-  },
-  {
-    "id": "deepseek-v4.1-flash-1214",
-    "kind": "chat",
-    "name": "DeepSeek V4.1 Flash 1214",
-    "readsImages": true
   },
   {
     "id": "MiniMax-M4",
@@ -92,7 +86,10 @@ export const SNAPSHOT = [
       "1K",
       "1.5K",
       "2K"
-    ]
+    ],
+    "references": {
+      "image": 10
+    }
   },
   {
     "id": "gemini-nano-banana-3",
@@ -102,7 +99,10 @@ export const SNAPSHOT = [
       "1K",
       "2K",
       "4K"
-    ]
+    ],
+    "references": {
+      "image": 14
+    }
   },
   {
     "id": "gemini-nano-banana-2.1",
@@ -112,7 +112,10 @@ export const SNAPSHOT = [
       "1K",
       "2K",
       "4K"
-    ]
+    ],
+    "references": {
+      "image": 14
+    }
   },
   {
     "id": "gemini-3.1-flash-image",
@@ -122,7 +125,10 @@ export const SNAPSHOT = [
       "1K",
       "2K",
       "4K"
-    ]
+    ],
+    "references": {
+      "image": 14
+    }
   },
   {
     "id": "gpt-image-2.6-sunburst",
@@ -132,7 +138,10 @@ export const SNAPSHOT = [
       "1K",
       "2K",
       "4K"
-    ]
+    ],
+    "references": {
+      "image": 16
+    }
   },
   {
     "id": "gpt-image-2.6-flare",
@@ -142,7 +151,10 @@ export const SNAPSHOT = [
       "1K",
       "2K",
       "4K"
-    ]
+    ],
+    "references": {
+      "image": 16
+    }
   },
   {
     "id": "doubao-seedance-2-6-261215",
