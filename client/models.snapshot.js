@@ -19,6 +19,12 @@ export const SNAPSHOT = [
     "readsImages": true
   },
   {
+    "id": "kimi-k3.1-pro",
+    "kind": "chat",
+    "name": "Kimi K3.1 Pro",
+    "readsImages": true
+  },
+  {
     "id": "claude-opus-5-6",
     "kind": "chat",
     "name": "Claude Opus 5.6",

@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.6.7
+
+- Kimi K3.1 Pro (`kimi-k3.1-pro`) in the fallback model list; it can read
+  images.
+
 ## 0.6.6
 
 - Seedance 2.6 Flash Unlock (`dreamina-seedance-2-6-flash-261215`) in the
