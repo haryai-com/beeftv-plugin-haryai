@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.6.6
+
+- Seedance 2.6 Flash Unlock (`dreamina-seedance-2-6-flash-261215`) in the
+  fallback model list: 720p and 1080p, 4 to 30 seconds.
+
 ## 0.6.5
 
 - Wan 3.0 (`wan3.0-video`) and GPT-6.3 Astra (`gpt-6.3-astra`) in the

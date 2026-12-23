@@ -205,6 +205,27 @@ export const SNAPSHOT = [
     "api": "ark"
   },
   {
+    "id": "dreamina-seedance-2-6-flash-261215",
+    "kind": "video",
+    "name": "Seedance 2.6 Flash Unlock",
+    "resolutions": [
+      "720p",
+      "1080p"
+    ],
+    "seconds": {
+      "min": 4,
+      "max": 30
+    },
+    "references": {
+      "image": 10,
+      "video": 5,
+      "audio": 5,
+      "seconds": 30
+    },
+    "draft": false,
+    "api": "ark"
+  },
+  {
     "id": "doubao-seedance-2-5-260628",
     "kind": "video",
     "name": "Seedance 2.5",
