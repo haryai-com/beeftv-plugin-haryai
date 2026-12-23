@@ -61,6 +61,12 @@ export const SNAPSHOT = [
     "readsImages": true
   },
   {
+    "id": "gpt-6.3-astra",
+    "kind": "chat",
+    "name": "GPT-6.3 Astra",
+    "readsImages": true
+  },
+  {
     "id": "gpt-6.2-astra",
     "kind": "chat",
     "name": "GPT-6.2 Astra",
@@ -452,6 +458,28 @@ export const SNAPSHOT = [
       "video": 10,
       "audio": 10,
       "seconds": 45
+    },
+    "draft": false,
+    "api": "dashscope"
+  },
+  {
+    "id": "wan3.0-video",
+    "kind": "video",
+    "name": "Wan 3.0",
+    "resolutions": [
+      "480p",
+      "720p",
+      "1080p"
+    ],
+    "seconds": {
+      "min": 2,
+      "max": 30
+    },
+    "references": {
+      "image": 10,
+      "video": 5,
+      "audio": 5,
+      "seconds": 15
     },
     "draft": false,
     "api": "dashscope"

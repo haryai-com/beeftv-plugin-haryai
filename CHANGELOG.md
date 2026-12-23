@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.6.5
+
+- Wan 3.0 (`wan3.0-video`) and GPT-6.3 Astra (`gpt-6.3-astra`) in the
+  fallback model list. Wan 3.0 takes text, images, first and last frames and
+  reference videos, 2 to 30 seconds; it has no edit or extend operation.
+
 ## 0.6.4
 
 - Claude Opus 5.6 (`claude-opus-5-6`) and Claude Sonnet 5.6

@@ -179,11 +179,14 @@ export function profileOf(m) {
  * DashScope's video-synthesis request with input.media, resolution, ratio,
  * audio and watermark, every reference inline (the gateway stores data URLs).
  * A video edit (inpaint) sends reference_task_type edit and duration -1 (the
- * output follows the input video), extend sends extend.
+ * output follows the input video), extend sends extend. Wan 3.0 rides the same
+ * protocol but has no reference_task_type (the gateway refuses it), so it gets
+ * neither operation: a reference video and the prompt do both.
  */
 function happywanProfile(m) {
   const max = m.references || {};
   const seconds = max.seconds ?? 45;
+  const tasks = m.id.startsWith("happywan") ? ["inpaint", "extend"] : [];
   const resolutions = m.resolutions?.length ? m.resolutions : ["480p", "720p", "1080p"];
   return {
     model: m.id,
@@ -220,7 +223,7 @@ function happywanProfile(m) {
         generateAudio: { supported: true, default: true },
         watermark: { supported: true, default: false },
         draft: { supported: false, default: false },
-        operations: ["text_to_video", "image_to_video", "reference_to_video", "inpaint", "extend"],
+        operations: ["text_to_video", "image_to_video", "reference_to_video", ...tasks],
         defaultOperation: "text_to_video",
         operationReferences: {
           text_to_video: { maxImages: 0, maxVideos: 0, maxAudios: 0 },
