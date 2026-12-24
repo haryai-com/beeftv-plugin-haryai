@@ -1,4 +1,4 @@
-// Generated from HaryAI's model catalog (what https://haryai.com/models.json serves) on 2026-12-23.
+// Generated from HaryAI's model catalog (what https://haryai.com/models.json serves) on 2026-12-24.
 export const SNAPSHOT = [
   {
     "id": "deepseek-flash",
@@ -205,6 +205,28 @@ export const SNAPSHOT = [
       "image": 30,
       "video": 10,
       "audio": 10,
+      "seconds": 30
+    },
+    "draft": false,
+    "api": "ark"
+  },
+  {
+    "id": "doubao-seedance-2-6-flash-261215",
+    "kind": "video",
+    "name": "Seedance 2.6 Flash",
+    "resolutions": [
+      "480p",
+      "720p",
+      "1080p"
+    ],
+    "seconds": {
+      "min": 4,
+      "max": 30
+    },
+    "references": {
+      "image": 10,
+      "video": 5,
+      "audio": 5,
       "seconds": 30
     },
     "draft": false,

@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.6.8
+
+- Seedance 2.6 Flash (`doubao-seedance-2-6-flash-261215`) in the fallback
+  model list: 480p, 720p and 1080p, 4 to 30 seconds.
+
 ## 0.6.7
 
 - Kimi K3.1 Pro (`kimi-k3.1-pro`) in the fallback model list; it can read
