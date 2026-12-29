@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.6.9
+
+- Seedance 2.6 Flash Unlock (`dreamina-seedance-2-6-flash-261215`) at 480p in
+  the fallback model list, beside 720p and 1080p.
+
 ## 0.6.8
 
 - Seedance 2.6 Flash (`doubao-seedance-2-6-flash-261215`) in the fallback

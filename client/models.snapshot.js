@@ -1,4 +1,4 @@
-// Generated from HaryAI's model catalog (what https://haryai.com/models.json serves) on 2026-12-24.
+// Generated from HaryAI's model catalog (what https://haryai.com/models.json serves) on 2026-12-29.
 export const SNAPSHOT = [
   {
     "id": "deepseek-flash",
@@ -237,6 +237,7 @@ export const SNAPSHOT = [
     "kind": "video",
     "name": "Seedance 2.6 Flash Unlock",
     "resolutions": [
+      "480p",
       "720p",
       "1080p"
     ],
